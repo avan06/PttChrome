@@ -1504,6 +1504,19 @@ TermView.prototype = {
         divNode.style.webkitTransform = 'scale('+Math.floor(1/this.scaleX*100)/100+','+Math.floor(1/this.scaleY*100)/100+')';
         divNode.innerHTML = '<iframe width="640" height="385" src="//www.youtube.com/embed/'+youtubeShortCode+'?rel=0" frameborder="0" allowfullscreen></iframe>';
         vNode.parentNode.appendChild(divNode);
+      } else if (/\.(mp4|webm)(?:[?#].*)?$/i.test(href)) {
+        // Direct MP4 and WebM links use the browser's native video player.
+        var videoDiv = document.createElement('div');
+        videoDiv.setAttribute('class', 'easyReadingVideo');
+        videoDiv.style.webkitTransform = 'scale('+Math.floor(1/this.scaleX*100)/100+','+Math.floor(1/this.scaleY*100)/100+')';
+        var videoNode = document.createElement('video');
+        videoNode.setAttribute('controls', 'controls');
+        videoNode.setAttribute('preload', 'metadata');
+        videoNode.setAttribute('playsinline', '');
+        videoNode.style.width = '100%';
+        videoNode.setAttribute('src', href);
+        videoDiv.appendChild(videoNode);
+        vNode.parentNode.appendChild(videoDiv);
       }
 
       vNode.setAttribute('view_shown', 'true');

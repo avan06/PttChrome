@@ -259,7 +259,7 @@ TermView.prototype = {
   },
 
   prePicRel: function(str) {
-    if(str.search(/\.(bmp|gif|jpe?g|png)$/i) == -1)
+    if(str.search(/\.(bmp|gif|jpe?g|png|webp)(?:[?#].*)?$/i) == -1)
       return ' type="w"';
     else
       return ' type="p"';
